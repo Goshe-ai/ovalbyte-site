@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Versions &amp; Components for Jira — Ovalbyte</title>
+<meta name="description" content="Keep Jira versions (releases) and components identical across projects. Manage them once in a master project; they sync to member projects automatically.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Ovalbyte</a>
+  <nav>
+    <a href="index.html">Apps</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
+<main>
+  <h1>Shared Versions &amp; Components for Jira</h1>
+  <p class="lede">Manage versions (releases) and components once, in a master project. They are created, renamed, dated, released and archived in every member project automatically, usually within a minute.</p>
+
+  <h2>Getting started</h2>
+  <ol>
+    <li>Install the app, then open <strong>Jira settings → Apps → Shared Versions &amp; Components</strong>.</li>
+    <li>Click <strong>New sync group</strong>. Choose the <strong>master project</strong> and one or more <strong>member projects</strong>.</li>
+    <li>Choose what to sync: versions, components, or both, and which fields.</li>
+    <li>Click <strong>Save group</strong>, then <strong>Preview</strong> to see exactly what will be created, linked or updated.</li>
+    <li>Click <strong>Sync now</strong>. From then on, every change in the master project is copied automatically.</li>
+  </ol>
+
+  <h2>How syncing works</h2>
+  <ul>
+    <li><strong>One way:</strong> changes flow from the master project to members. Edits made directly in a member project are not copied back, and are overwritten by the next change in the master.</li>
+    <li><strong>No duplicates:</strong> if a member already has a version or component with the same name (ignoring case and spaces), it is <em>linked</em>, not duplicated.</li>
+    <li><strong>Nothing is deleted:</strong> versions or components that exist only in a member project are never touched. Deleting a version in the master does not delete it in members.</li>
+    <li><strong>What syncs for versions:</strong> name, description, start and release dates, released and archived status (each can be turned off).</li>
+    <li><strong>What syncs for components:</strong> name, description, and optionally the component lead and default assignee.</li>
+    <li><strong>Archived versions</strong> already archived in the master are not created in members unless you turn on <em>Also create versions that are already archived</em>; linked versions are archived and unarchived in step.</li>
+    <li><strong>Name conflicts:</strong> if a rename would clash with another version in a member project, the app does not guess. It reports a conflict in the preview, the sync result and the change log, and keeps syncing the other fields.</li>
+  </ul>
+
+  <h2>Rules for groups</h2>
+  <ul>
+    <li>A project can be a member of only one group, and a member project cannot also be a master. This keeps syncing predictable and loop-free.</li>
+    <li>A group can have up to 50 member projects.</li>
+    <li>Pause a group to stop syncing temporarily; resume and click <strong>Sync now</strong> to catch up.</li>
+  </ul>
+
+  <h2>Change log</h2>
+  <p>Every change the app makes, and every conflict or error, is recorded in the <strong>Change log</strong> tab for 90 days.</p>
+
+  <h2 id="connect">Moving from a Connect app</h2>
+  <p>Atlassian ends support for Connect apps on <strong>31 January 2027</strong>. If you use a Connect-based version or component sync app today:</p>
+  <ol>
+    <li>Install Shared Versions &amp; Components (it runs entirely on Atlassian's Forge platform).</li>
+    <li>Create a sync group with the same master and member projects you use today.</li>
+    <li>Click <strong>Preview</strong>. Versions and components that already exist with the same name are <em>linked</em> — nothing is duplicated — and only real differences are listed.</li>
+    <li>Click <strong>Sync now</strong>, check the result, then uninstall the old app.</li>
+  </ol>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>The app runs on Atlassian's platform and makes no outside calls (Runs on Atlassian).</li>
+    <li>Only Jira administrators can manage sync groups.</li>
+  </ul>
+
+  <h2>Need help?</h2>
+  <p>Email <a href="mailto:support@ovalbyte.com">support@ovalbyte.com</a>. We reply within one business day.</p>
+</main>
+<footer>
+  <span>© 2026 Ovalbyte</span>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+</footer>
+</body>
+</html>

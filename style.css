@@ -50,3 +50,13 @@ footer { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 20px;
 footer a { color: var(--muted); }
 ul { padding-left: 1.2em; }
 li { margin: 4px 0; }
+code { font: .92em ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+pre code { border: 0; padding: 0; background: none; }
+.note { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; margin: 18px 0; }
+.note p { margin: 6px 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 12px 0; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 8px 10px; }
+th { font-weight: 600; }
+.updated { color: var(--muted); font-size: .9rem; }

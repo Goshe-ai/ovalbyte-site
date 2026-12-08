@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to restrict attachment file types in Jira Cloud — Ovalbyte</title>
+<meta name="description" content="Jira Cloud can't block attachment file types natively. How Atlassian's automation workaround works, where it falls short, and an app that does it properly.">
+<link rel="canonical" href="https://ovalbyte.com/restrict-attachment-types-jira-cloud.html">
+<meta property="og:title" content="How to restrict attachment file types in Jira Cloud">
+<meta property="og:description" content="No native allowlist or blocklist. The automation workaround, its pitfalls, and an app alternative.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Ovalbyte</a>
+  <nav>
+    <a href="index.html">Apps</a>
+    <a href="guides.html">Guides</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
+<main>
+  <h1>How to restrict attachment file types in Jira Cloud</h1>
+  <p class="updated">Updated December 2026</p>
+
+  <div class="note">
+    <p><strong>Short answer:</strong> Jira Cloud has no allowlist or blocklist for attachment types. Atlassian closed the request as “Won't Fix” in July 2024 and suggests an automation rule that deletes unwanted files after they are uploaded. That rule works for simple cases. Below is how to build it, where it falls short, and an app that handles it end to end.</p>
+  </div>
+
+  <h2>What Jira Cloud can do on its own</h2>
+  <ul>
+    <li><strong>Turn attachments off, or cap their size.</strong> A Jira admin can disable attachments for the whole site or set one maximum size. Both settings apply to every project and every file type.</li>
+    <li><strong>Who can attach.</strong> The <em>Create Attachments</em> permission in each project's permission scheme decides who can add files at all.</li>
+    <li><strong>No file type control.</strong> The request <a href="https://jira.atlassian.com/browse/JRACLOUD-61024">JRACLOUD-61024 “Allowlist and Blocklist attachment type in Jira”</a> has over 200 votes. Atlassian closed it on 31 July 2024, saying it won't be built in the immediate future.</li>
+  </ul>
+
+  <h2>Option 1: an automation rule (Atlassian's workaround)</h2>
+  <p>Atlassian's suggested workaround is a Jira Automation rule that checks each file name and deletes the ones you don't want. Atlassian has a <a href="https://confluence.atlassian.com/jirakb/delete-unwanted-attachments-from-customer-requests-using-automation-1235853531.html">knowledge base article</a> with a full example. In outline:</p>
+  <ol>
+    <li>Go to <strong>Project settings → Automation → Create rule</strong>.</li>
+    <li>Trigger: <strong>Field value changed</strong>, field <strong>Attachment</strong>.</li>
+    <li>Action: <strong>Delete attachments</strong>, set to delete only files whose name matches a regular expression. For example:
+      <pre><code>.*\.(exe|EXE|msi|MSI|bat|BAT|cmd|CMD|ps1|PS1|vbs|VBS|js|JS|scr|SCR)</code></pre>
+    </li>
+    <li>Optionally add a comment action, so the uploader knows why the file disappeared.</li>
+    <li>Test it in a sandbox or test project before you turn it on anywhere else.</li>
+  </ol>
+
+  <h3>Pitfalls to know about</h3>
+  <ul>
+    <li><strong>The pattern must match the whole file name.</strong> <code>.*\.exe</code> works. <code>\.exe</code> on its own silently matches nothing.</li>
+    <li><strong>Upper case.</strong> Atlassian's own example lists both cases (<code>jpg|JPG</code>). Otherwise <code>SETUP.EXE</code> can slip through.</li>
+    <li><strong>Deletion is permanent.</strong> Jira has no attachment trash, and Atlassian's article warns that deleted attachments can't be recovered. A mistake in the pattern deletes legitimate files.</li>
+    <li><strong>Comments need their own setup.</strong> Atlassian's example handles files added at creation with one rule. Files added with a comment need a webhook and separate rules.</li>
+    <li><strong>Tricky names.</strong> A trailing dot (<code>setup.exe.</code>) doesn't match <code>.*\.exe</code>, but Windows treats the downloaded file as an <code>exe</code>. Multi-part extensions, files with no extension and hidden characters need extra patterns.</li>
+    <li><strong>No report.</strong> The rule's audit log shows runs, but there's no per-project report or CSV of which files were removed, from whom and why.</li>
+    <li><strong>One rule per project, or a global rule.</strong> Global and multi-project rules need a Jira admin, and project admins can't set their own stricter rules on top.</li>
+  </ul>
+
+  <h2>Option 2: Attachment Policy for Jira</h2>
+  <p><a href="attachment-policy-jira.html">Attachment Policy for Jira</a> is our app for this job. It covers what the automation rule leaves out:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Automation rule</th><th>Attachment Policy</th></tr></thead>
+    <tbody>
+      <tr><td>Setup</td><td>Write and test a regex for each rule</td><td>Pick from a recommended blocklist of 50+ types, or write your own allowlist</td></tr>
+      <tr><td>Upper case, multi-part extensions (<code>tar.gz</code>)</td><td>Has to be in the pattern</td><td>Handled</td></tr>
+      <tr><td>Disguised names, hidden characters, trailing dots</td><td>Extra patterns</td><td>Built-in checks</td></tr>
+      <tr><td>Files added in comments</td><td>Webhook and separate rules</td><td>Covered, including the Create dialog</td></tr>
+      <tr><td>Telling the uploader</td><td>Optional comment action</td><td>One rate-limited comment. On Jira Service Management requests it is internal, so customers don't see it</td></tr>
+      <tr><td>Report</td><td>Rule audit log</td><td>Audit log with project, issue, file, size, uploader and reason, plus CSV export</td></tr>
+      <tr><td>Project rules</td><td>Jira admin builds them</td><td>Project admins set stricter rules. Site admins choose how much they can change</td></tr>
+      <tr><td>Try before enforcing</td><td>Not built in</td><td>Monitor mode: log and notify without deleting</td></tr>
+      <tr><td>Files already attached</td><td>Manual trigger plus a JQL search</td><td>Background scan that reports only or removes</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Setting it up</h3>
+  <ol>
+    <li>Install Attachment Policy for Jira from the Atlassian Marketplace.</li>
+    <li>Open <strong>Jira settings → Apps → Attachment Policy</strong>.</li>
+    <li>Review the recommended policy and click <strong>Save policy</strong>.</li>
+    <li>Leave it in <strong>monitor mode</strong> for a week. Because Jira deletion is permanent, check the audit log before you switch to removal.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>Honest limit:</strong> like the automation rule, the app can't stop an upload in advance. Jira Cloud tells apps about a file only after it is saved, and the app checks it within seconds.</p>
+  </div>
+
+  <h2>FAQ</h2>
+  <h3>Can I allow only PDFs on a Jira Service Management portal?</h3>
+  <p>Not natively. With Attachment Policy you can give that project an allowlist, for example <code>pdf</code>, <code>png</code> and <code>jpg</code>. Anything else is removed, and the explanation goes into an internal comment.</p>
+  <h3>Does the app need special permissions?</h3>
+  <p>It needs the project permission to delete attachments, which Jira grants to apps by default. If that permission is removed, the audit log lists the file as “Not removed” and gives the reason.</p>
+  <h3>Does my data leave Atlassian?</h3>
+  <p>No. The app runs entirely on Atlassian's platform and makes no outside calls.</p>
+
+  <div class="note">
+    <p><strong>Availability:</strong> Attachment Policy for Jira is in review on the Atlassian Marketplace. To hear when it's live, or to try it early, email <a href="mailto:support@ovalbyte.com">support@ovalbyte.com</a>.</p>
+    <p>Using Confluence too? See <a href="block-file-types-confluence-cloud.html">how to block file types in Confluence Cloud</a>.</p>
+  </div>
+</main>
+<footer>
+  <span>© <span id="y">2026</span> Ovalbyte</span>
+  <a href="guides.html">Guides</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

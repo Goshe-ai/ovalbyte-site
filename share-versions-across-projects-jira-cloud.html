@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to share versions across projects in Jira Cloud — Ovalbyte</title>
+<meta name="description" content="Jira Cloud versions belong to one project. Three ways to keep releases and components aligned across projects, and what to do before Connect apps lose support on 31 January 2027.">
+<link rel="canonical" href="https://ovalbyte.com/share-versions-across-projects-jira-cloud.html">
+<meta property="og:title" content="How to share versions across projects in Jira Cloud">
+<meta property="og:description" content="Same-name versions, Plans in Jira Premium, or automatic sync from a master project.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Ovalbyte</a>
+  <nav>
+    <a href="index.html">Apps</a>
+    <a href="guides.html">Guides</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
+<main>
+  <h1>How to share versions across projects in Jira Cloud</h1>
+  <p class="updated">Updated December 2026</p>
+
+  <div class="note">
+    <p><strong>Short answer:</strong> in Jira Cloud every version (release) and every component belongs to a single project. There's no shared version. Teams that ship one product from several projects use one of three approaches: same-name versions kept in line by hand, cross-project releases in Jira Premium's Plans, or an app that syncs versions from a master project.</p>
+  </div>
+
+  <h2>Why versions don't span projects</h2>
+  <p>A version in Jira is a property of a project: its name, dates and released or archived status live there. If your web, mobile and API teams each have a project, “2.4.0” has to exist three times. The long-standing request <a href="https://jira.atlassian.com/browse/JRACLOUD-2698">JRACLOUD-2698 “Create versions on multiple projects”</a> collected over 900 votes, and Atlassian closed it in 2022.</p>
+
+  <h2>Option 1: same-name versions, kept in line by hand</h2>
+  <p>Create a version with exactly the same name in every project. JQL matches versions by name, so one query covers them all:</p>
+  <pre><code>fixVersion = "2.4.0" ORDER BY project</code></pre>
+  <ul>
+    <li><strong>Good:</strong> free, and works on every plan.</li>
+    <li><strong>Watch out:</strong> every create, rename, date change, release and archive has to be repeated in each project. Names drift (“2.4.0” vs “2.4”), dates disagree, and a release can be marked done in one project but not another. Components have the same problem.</li>
+  </ul>
+
+  <h2>Option 2: cross-project releases in Plans (Jira Premium)</h2>
+  <p>On Jira Premium and Enterprise, Plans (formerly Advanced Roadmaps) can group releases from several projects into a cross-project release, which helps when planning.</p>
+  <ul>
+    <li><strong>Good:</strong> built in, and you get a combined view for planning.</li>
+    <li><strong>Watch out:</strong> it needs Premium or Enterprise. Each project still has its own versions underneath, which boards, filters and release pages use. Components aren't covered.</li>
+  </ul>
+
+  <h2>Option 3: sync versions and components from a master project</h2>
+  <p><a href="shared-versions.html">Shared Versions &amp; Components</a> is our app for this. You manage versions and components once, in a master project, and the app keeps every member project in step, usually within a minute:</p>
+  <ul>
+    <li><strong>Versions:</strong> name, description, start and release dates, released and archived status. You can turn each one off.</li>
+    <li><strong>Components:</strong> name, description, and optionally the lead and default assignee.</li>
+    <li><strong>No duplicates:</strong> if a member project already has a version or component with the same name (ignoring case and spaces), it is linked, not created again.</li>
+    <li><strong>Nothing is deleted:</strong> items that exist only in a member project are never touched, and deleting in the master doesn't delete in members.</li>
+    <li><strong>Preview first:</strong> before the first sync you see exactly what will be created, linked or updated.</li>
+    <li><strong>Change log:</strong> every change, conflict and error is recorded for 90 days.</li>
+  </ul>
+
+  <h3>Setting it up</h3>
+  <ol>
+    <li>Install the app, then open <strong>Jira settings → Apps → Shared Versions &amp; Components</strong>.</li>
+    <li>Click <strong>New sync group</strong> and choose the master project and one or more member projects (up to 50).</li>
+    <li>Choose what to sync (versions, components or both) and which fields.</li>
+    <li>Click <strong>Preview</strong> and check the list.</li>
+    <li>Click <strong>Start syncing</strong> and confirm. From then on, changes in the master project are copied automatically.</li>
+  </ol>
+
+  <h2 id="connect">Using a Connect app for this today?</h2>
+  <p>Many version sync apps were built on Atlassian Connect. Atlassian ends support for Connect on <strong>31 January 2027</strong>; see <a href="https://support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/">Prepare your apps for Connect end of support</a>. After that date, apps that still use Connect may become incompatible with Jira as the platform changes. Check with your vendor whether their app has moved to Forge.</p>
+  <p>Shared Versions &amp; Components is built on Forge and runs entirely on Atlassian's platform. To switch:</p>
+  <ol>
+    <li>Install it next to your current app.</li>
+    <li>Create a sync group with the same master and member projects you use today.</li>
+    <li>Click <strong>Preview</strong>. Versions and components that already exist with the same name are linked, nothing is duplicated, and only real differences are listed.</li>
+    <li>Click <strong>Start syncing</strong>, check the result, then uninstall the old app.</li>
+  </ol>
+
+  <h2>FAQ</h2>
+  <h3>Can member projects edit synced versions?</h3>
+  <p>They can, but syncing is one-way: the next change in the master project overwrites the edited fields. Keep the master project as the single source of truth.</p>
+  <h3>What if a rename clashes with an existing version in a member project?</h3>
+  <p>The app doesn't guess. It reports a conflict in the preview, the sync result and the change log, and keeps syncing the other fields.</p>
+  <h3>Can a project be in two groups?</h3>
+  <p>No. A project can be a member of only one group, and a member can't also be a master. This keeps syncing predictable and avoids loops.</p>
+
+  <div class="note">
+    <p><strong>Availability:</strong> Shared Versions &amp; Components is in review on the Atlassian Marketplace. To hear when it's live, or to plan a move from a Connect app before January 2027, email <a href="mailto:support@ovalbyte.com">support@ovalbyte.com</a>.</p>
+  </div>
+</main>
+<footer>
+  <span>© <span id="y">2026</span> Ovalbyte</span>
+  <a href="guides.html">Guides</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

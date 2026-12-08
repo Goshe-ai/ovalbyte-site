@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to block file types (like .exe) in Confluence Cloud — Ovalbyte</title>
+<meta name="description" content="Confluence Cloud has no built-in setting to block file types. What admins can do today, and how to remove .exe, script and disguised files automatically.">
+<link rel="canonical" href="https://ovalbyte.com/block-file-types-confluence-cloud.html">
+<meta property="og:title" content="How to block file types (like .exe) in Confluence Cloud">
+<meta property="og:description" content="Confluence Cloud has no built-in file type blocklist. Here are the options that work today.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Ovalbyte</a>
+  <nav>
+    <a href="index.html">Apps</a>
+    <a href="guides.html">Guides</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
+<main>
+  <h1>How to block file types (like .exe) in Confluence Cloud</h1>
+  <p class="updated">Updated December 2026</p>
+
+  <div class="note">
+    <p><strong>Short answer:</strong> Confluence Cloud has no setting that blocks uploads by file type. The feature request for it has been open since 2007. Today you can limit <em>who</em> can attach files, review attachments yourself, or use an app that removes unwanted files automatically right after they are uploaded.</p>
+  </div>
+
+  <h2>What Confluence Cloud can do on its own</h2>
+  <ul>
+    <li><strong>No file type allowlist or blocklist.</strong> There is no admin setting that rejects <code>.exe</code>, <code>.bat</code>, macro-enabled Office files or anything else by extension. The open suggestion is <a href="https://jira.atlassian.com/browse/CONFCLOUD-8845">CONFCLOUD-8845 “Create a way to prevent certain file types from being uploaded”</a>, still marked “Gathering Interest”. Vote for it and watch it if this matters to you.</li>
+    <li><strong>Who can attach at all.</strong> Space permissions decide which people and groups can add attachments in each space. Taking the permission away stops all uploads for those people, not just risky ones. That is too blunt for most teams.</li>
+    <li><strong>Finding attachments.</strong> Admins comfortable with the REST API can list attachments with the CQL query <code>type = attachment</code> and check the file names. That shows what is already there, but nothing reacts when a new file arrives.</li>
+  </ul>
+
+  <h2>Why it matters</h2>
+  <p>A Confluence page is a trusted place. People download what colleagues attach there without a second thought. That makes it a good hiding spot for files that should never be shared that way:</p>
+  <ul>
+    <li><strong>Programs and installers:</strong> <code>exe</code>, <code>msi</code>, <code>scr</code>, <code>com</code>, <code>dmg</code>, <code>pkg</code>, <code>apk</code></li>
+    <li><strong>Scripts:</strong> <code>bat</code>, <code>cmd</code>, <code>ps1</code>, <code>vbs</code>, <code>js</code>, <code>jse</code>, <code>wsf</code>, <code>hta</code>, <code>sh</code></li>
+    <li><strong>Office files with macros:</strong> <code>docm</code>, <code>xlsm</code>, <code>pptm</code></li>
+    <li><strong>Shortcuts and disk images:</strong> <code>lnk</code>, <code>iso</code>, <code>img</code>, <code>vhd</code></li>
+    <li><strong>Disguised names:</strong> such as <code>invoice.pdf.exe</code>, or names that use hidden right-to-left characters so an <code>exe</code> looks like a <code>pdf</code></li>
+  </ul>
+  <p>Some teams also have the opposite need: a space that should only ever hold PDFs or images, such as a policy library or a brand assets space. That calls for an allowlist rather than a blocklist.</p>
+
+  <h2>Removing unwanted files automatically</h2>
+  <p><a href="attachment-policy.html">Attachment Policy</a> is our Confluence Cloud app for exactly this. You set a policy once. From then on every new attachment is checked, usually within seconds of the upload:</p>
+  <ul>
+    <li>A file that breaks the policy is moved to the space trash, so a space admin can restore it if needed.</li>
+    <li>The uploader gets one comment on the page explaining why. You can turn this off.</li>
+    <li>Every action goes into an audit log with time, space, page, file, uploader and reason, and you can export it to CSV.</li>
+    <li>You can use a blocklist (the recommended one covers 50+ executable, script, macro and installer formats) or an allowlist, plus a maximum file size.</li>
+    <li>Extra checks catch disguised names (<code>report.pdf.exe</code>), hidden characters and trailing dots (<code>setup.exe.</code>).</li>
+    <li>Spaces can have their own stricter rules, and a scan can check files that were attached before you installed the app.</li>
+  </ul>
+
+  <h3>Setting it up</h3>
+  <ol>
+    <li>Install Attachment Policy from the Atlassian Marketplace.</li>
+    <li>Open <strong>Confluence settings → Apps → Attachment Policy</strong>.</li>
+    <li>Review the recommended blocklist and click <strong>Save policy</strong>.</li>
+    <li>Use <strong>Test a file name</strong> to check how a name such as <code>report.pdf.exe</code> would be treated.</li>
+    <li>Start in <strong>monitor mode</strong> for a week: files stay, the uploader is told and the event is logged. Review the audit log, then switch to removal.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>Honest limit:</strong> no Confluence Cloud app can stop an upload before it happens. Atlassian's platform only tells apps about a file after it is saved. Attachment Policy acts within seconds of that, which closes the window but doesn't make it zero.</p>
+  </div>
+
+  <h2>FAQ</h2>
+  <h3>Can Confluence Cloud reject a file at upload time?</h3>
+  <p>No. Neither Confluence itself nor apps built on Atlassian's Forge platform can reject an upload in advance. Apps can only react after the file is saved.</p>
+  <h3>What happens to a removed file?</h3>
+  <p>Attachment Policy moves it to the space trash. Space admins can restore it from there, and the audit log records what happened.</p>
+  <h3>Does it check files that are already there?</h3>
+  <p>Yes. The <strong>Existing files</strong> tab runs a background scan. It can report files that break the policy without changing anything, or remove them.</p>
+  <h3>Does my data leave Atlassian?</h3>
+  <p>No. The app runs entirely on Atlassian's platform (Runs on Atlassian) and makes no calls outside it.</p>
+
+  <div class="note">
+    <p><strong>Availability:</strong> Attachment Policy is in review on the Atlassian Marketplace. To hear when it's live, or to try it early, email <a href="mailto:support@ovalbyte.com">support@ovalbyte.com</a>.</p>
+    <p>Using Jira too? See <a href="restrict-attachment-types-jira-cloud.html">how to restrict attachment types in Jira Cloud</a>.</p>
+  </div>
+</main>
+<footer>
+  <span>© <span id="y">2026</span> Ovalbyte</span>
+  <a href="guides.html">Guides</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

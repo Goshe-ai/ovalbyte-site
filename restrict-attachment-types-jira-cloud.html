@@ -52,7 +52,7 @@
   <h3>Pitfalls to know about</h3>
   <ul>
     <li><strong>The pattern must match the whole file name.</strong> <code>.*\.exe</code> works. <code>\.exe</code> on its own silently matches nothing.</li>
-    <li><strong>Upper case.</strong> Atlassian's own example lists both cases (<code>jpg|JPG</code>). Otherwise <code>SETUP.EXE</code> can slip through.</li>
+    <li><strong>Upper case.</strong> Either list both cases, as Atlassian's own example does (<code>jpg|JPG</code>), or start the pattern with <code>(?i)</code> to ignore case. An accepted community answer uses <code>(?i).*\.sql$</code>. Otherwise <code>SETUP.EXE</code> can slip through.</li>
     <li><strong>Deletion is permanent.</strong> Jira has no attachment trash, and Atlassian's article warns that deleted attachments can't be recovered. A mistake in the pattern deletes legitimate files.</li>
     <li><strong>Comments need their own setup.</strong> Atlassian's example handles files added at creation with one rule. Files added with a comment need a webhook and separate rules.</li>
     <li><strong>Tricky names.</strong> A trailing dot (<code>setup.exe.</code>) doesn't match <code>.*\.exe</code>, but Windows treats the downloaded file as an <code>exe</code>. Multi-part extensions, files with no extension and hidden characters need extra patterns.</li>

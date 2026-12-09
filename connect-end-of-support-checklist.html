@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlassian Connect end of support (31 January 2027): a checklist for admins — Ovalbyte</title>
+<meta name="description" content="Connect is no longer supported from 31 January 2027. How Jira and Confluence Cloud admins can find their Connect apps, check each vendor's plan, and replace apps that won't move to Forge.">
+<link rel="canonical" href="https://ovalbyte.com/connect-end-of-support-checklist.html">
+<meta property="og:title" content="Atlassian Connect end of support: a checklist for admins">
+<meta property="og:description" content="Find your Connect apps, check each vendor's Forge plan, and replace the ones that won't move.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Ovalbyte</a>
+  <nav>
+    <a href="index.html">Apps</a>
+    <a href="guides.html">Guides</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
+<main>
+  <h1>Atlassian Connect end of support (31 January 2027): a checklist for admins</h1>
+  <p class="updated">Updated December 2026</p>
+
+  <div class="note">
+    <p><strong>Short answer:</strong> from 31 January 2027, Atlassian no longer supports apps built on Connect, its older app platform. They aren't switched off that day. But Atlassian will only fix critical security issues in Connect after that, and Connect features may be removed with little notice. So a Connect-based app can break without warning. Find your Connect apps now, check each vendor's plan, and line up replacements for apps that won't move to Forge.</p>
+  </div>
+
+  <h2>What changes on 31 January 2027</h2>
+  <ul>
+    <li><strong>Connect is no longer supported.</strong> Atlassian moved the date from December 2026 to 31 January 2027.</li>
+    <li><strong>Security fixes only.</strong> After the date, Atlassian addresses only critical security vulnerabilities in Connect. Atlassian says Connect “will not remain in a steady state” after end of support.</li>
+    <li><strong>Apps can stop working.</strong> Apps that still depend on Connect may lose functionality or become incompatible with Jira and Confluence as the products change.</li>
+    <li><strong>Custom apps need work.</strong> Private or custom Connect apps must be moved to Forge to keep working.</li>
+  </ul>
+  <p>Sources: Atlassian's <a href="https://support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/">Prepare your apps for Connect end of support</a> and <a href="https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-eos-customer-messaging/">Connect end of support customer messaging</a>.</p>
+
+  <h2>The checklist</h2>
+
+  <h3>1. List the Connect apps on each site</h3>
+  <ol>
+    <li>Go to <strong>admin.atlassian.com</strong>. If you have more than one organization, choose one.</li>
+    <li>Open <strong>Apps → Sites</strong>, choose a site, then <strong>Connected apps</strong>.</li>
+    <li>Connect-based apps are tagged <strong>LEGACY</strong>. For each one, open <strong>View app details</strong>. A banner shows whether the developer has shared a plan to move to Forge.</li>
+  </ol>
+  <p>Repeat this for every site. Write down each app, the products it's installed in, what it's used for, and who in your company depends on it.</p>
+
+  <h3>2. Rank the apps by risk</h3>
+  <ul>
+    <li><strong>High:</strong> apps that write data or run automatically, such as syncs, workflows and automation steps. Apps that security or compliance depend on. Anything customers see.</li>
+    <li><strong>Medium:</strong> reports, dashboards and gadgets that teams use every week.</li>
+    <li><strong>Low:</strong> rarely used apps. They are often good candidates to uninstall.</li>
+  </ul>
+
+  <h3>3. Check each vendor's plan</h3>
+  <ul>
+    <li><strong>The vendor has a Forge plan:</strong> update to the latest version, approve any new permissions, and follow the vendor's instructions.</li>
+    <li><strong>No plan, or it's unclear:</strong> contact the vendor through their Marketplace listing and ask for a date.</li>
+    <li><strong>The vendor won't migrate:</strong> look for a replacement, or check whether Jira or Confluence can now do the job on its own.</li>
+  </ul>
+
+  <h3>4. Test replacements before January</h3>
+  <ul>
+    <li>Install the replacement in a sandbox or test site and run your real scenarios.</li>
+    <li>Where you can, run old and new side by side for a few days.</li>
+    <li>Write down how to roll back before you uninstall the old app.</li>
+  </ul>
+
+  <h3>5. Plan custom apps early</h3>
+  <p>Custom Connect apps must be rebuilt or adapted on Forge, by your own developers, the original builder or a Solution Partner. Atlassian won't migrate them for you. If a custom app can't be moved in time, check how it's used and look for a Marketplace app or a built-in feature that covers it.</p>
+
+  <h2>Using a Connect app to sync versions or components?</h2>
+  <p>Teams that ship from several Jira projects often use an app to keep versions and components the same across projects. If yours is Connect-based, <a href="shared-versions.html">Shared Versions &amp; Components</a> is our Forge alternative. It runs entirely on Atlassian's platform and links versions that already exist by name, so nothing is duplicated when you switch. See the step-by-step switch in <a href="share-versions-across-projects-jira-cloud.html#connect">How to share versions across projects in Jira Cloud</a>.</p>
+
+  <h2>FAQ</h2>
+  <h3>Will my Connect apps stop working on 1 February 2027?</h3>
+  <p>Not automatically. They become unsupported, and from then on they can break without notice as Atlassian changes the products and removes Connect features.</p>
+  <h3>How can I tell whether an app runs on Forge?</h3>
+  <p>The Connected apps list in Atlassian Administration tags Connect-based apps as LEGACY. On the Marketplace, the “Runs on Atlassian” badge is given only to Forge apps that meet Atlassian's data-handling criteria. A Forge app without the badge can still be fine, so ask the vendor if you're not sure.</p>
+  <h3>Does Atlassian Support still help with Connect issues?</h3>
+  <p>According to Atlassian, it can't fix problems caused by Connect after end of support. The app's vendor is your contact.</p>
+
+  <div class="note">
+    <p><strong>Need help with a version or component sync migration?</strong> Email <a href="mailto:support@ovalbyte.com">support@ovalbyte.com</a>. We'll help you plan the switch before 31 January.</p>
+  </div>
+</main>
+<footer>
+  <span>© <span id="y">2026</span> Ovalbyte</span>
+  <a href="guides.html">Guides</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

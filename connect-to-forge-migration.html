@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrate your private Connect app to Forge — Ovalbyte</title>
+<meta name="description" content="Private and custom Atlassian Connect apps lose support on 31 January 2027, and Atlassian won't migrate them for you. We assess, migrate and hand over your app on Forge, at a fixed price.">
+<link rel="canonical" href="https://ovalbyte.com/connect-to-forge-migration.html">
+<meta property="og:title" content="Migrate your private Connect app to Forge before 31 January 2027">
+<meta property="og:description" content="Free assessment, fixed-price quote, migration and handover. By developers who build and ship Forge apps.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Ovalbyte</a>
+  <nav>
+    <a href="index.html">Apps</a>
+    <a href="connect-to-forge-migration.html" aria-current="page">Migration</a>
+    <a href="guides.html">Guides</a>
+    <a href="support.html">Support</a>
+  </nav>
+</header>
+<main>
+  <h1>Your private Connect app, moved to Forge before 31 January 2027.</h1>
+  <p class="lede">Atlassian ends support for Connect on 31 January 2027, and it won't migrate private or custom apps for you. We assess your app for free, give you a fixed price, then move it to Forge and hand it back with code, tests and documentation.</p>
+  <p><a class="btn" href="mailto:support@ovalbyte.com?subject=Connect%20to%20Forge%20assessment">Book a free assessment</a></p>
+
+  <h2>Is this you?</h2>
+  <ul>
+    <li>In <strong>Atlassian Administration → Apps → Connected apps</strong>, an app built for your company is tagged <strong>LEGACY</strong>.</li>
+    <li>The people who built it have moved on, or have no time for a rewrite.</li>
+    <li>Your teams rely on it: a custom field, a panel, a workflow step, a report, or an integration with an internal system.</li>
+  </ul>
+  <p>After the deadline, Connect apps aren't switched off. They become unsupported and can break without notice as Jira and Confluence change. Atlassian has said it will only fix critical security issues in Connect after that date.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Free assessment, 30 minutes.</strong> Send us your Connect descriptor (<code>atlassian-connect.json</code>). If you can, also send read access to the code. We map every module to its Forge equivalent, flag anything Forge can't do yet, and list the data that has to move.</li>
+    <li><strong>Fixed-price quote</strong> within two business days. It includes the plan, the timeline and what we need from you. No hourly surprises.</li>
+    <li><strong>Migration</strong> in your Atlassian sandbox or developer site. We don't need access to your production data.</li>
+    <li><strong>Handover:</strong> source code in your repository, a deployment guide, and tests for the main flows. We fix bugs for 30 days after go-live.</li>
+  </ol>
+
+  <h2>Which path fits your app</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Your app</th><th>Usual path</th></tr></thead>
+    <tbody>
+      <tr><td>Small app: a few UI panels, a custom field, simple REST calls</td><td>Rebuild on Forge, often with no outside servers at all ("Runs on Atlassian")</td></tr>
+      <tr><td>App with its own backend and database you want to keep</td><td>Forge front end and modules, calling your existing service through <strong>Forge Remote</strong></td></tr>
+      <tr><td>Large app with many modules</td><td>An <strong>incremental</strong> move, one group of modules at a time (Atlassian's recommended approach), so nothing stops working along the way</td></tr>
+      <tr><td>Code in Java, Python or Groovy</td><td>Forge functions are JavaScript or TypeScript. We rewrite the app logic, or keep it behind Forge Remote</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Why us</h2>
+  <ul>
+    <li><strong>We build and ship Forge apps:</strong> <a href="attachment-policy.html">Attachment Policy</a> for Jira and Confluence, and <a href="shared-versions.html">Shared Versions &amp; Components</a>. Both are built to run entirely on Atlassian's platform, with permission checks, background queues, product events and Forge storage.</li>
+    <li><strong>We've been through Atlassian's security process:</strong> least-privilege scopes, the Marketplace security questionnaires, and dependency scanning before every release.</li>
+    <li><strong>Small and direct:</strong> you talk to the developers doing the work. Replies within one business day.</li>
+  </ul>
+
+  <h2>FAQ</h2>
+  <h3>How long does it take?</h3>
+  <p>A small app usually takes one to two weeks after the quote is accepted. Larger apps move in stages, so the parts your teams use most are on Forge first.</p>
+  <h3>Will our data survive?</h3>
+  <p>Part of the assessment is listing where your app keeps data: app properties, entity properties, or your own database. We plan how that data moves before any code changes.</p>
+  <h3>What if part of our app has no Forge equivalent?</h3>
+  <p>We tell you in the assessment, before you commit. The options are usually a different Forge module, Forge Remote, or a small change in how the feature works.</p>
+  <h3>Can you sign an NDA?</h3>
+  <p>Yes.</p>
+
+  <div class="note">
+    <p><strong>The deadline is close.</strong> Email <a href="mailto:support@ovalbyte.com?subject=Connect%20to%20Forge%20assessment">support@ovalbyte.com</a> with your app's name and what it does. Attach the descriptor if you can. We reply within one business day.</p>
+    <p>Not sure which apps you have? Start with our <a href="connect-end-of-support-checklist.html">Connect end of support checklist</a>.</p>
+  </div>
+</main>
+<footer>
+  <span>© <span id="y">2026</span> Ovalbyte</span>
+  <a href="connect-to-forge-migration.html">Migration</a>
+  <a href="guides.html">Guides</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

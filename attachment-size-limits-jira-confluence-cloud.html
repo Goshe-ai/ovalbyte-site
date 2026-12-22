@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira and Confluence Cloud attachment size limits (2026) — Ovalbyte</title>
+<meta name="description" content="The default and maximum attachment size in Jira Cloud and Confluence Cloud, where to change them, storage limits per plan, and how to set different limits per project or space.">
+<link rel="canonical" href="https://ovalbyte.com/attachment-size-limits-jira-confluence-cloud.html">
+<meta property="og:title" content="Jira and Confluence Cloud attachment size limits (2026)">
+<meta property="og:description" content="Defaults, maximums, where to change them, and how to set different limits per project or space.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Ovalbyte</a>
+  <nav>
+    <a href="index.html">Apps</a>
+    <a href="connect-to-forge-migration.html">Migration</a>
+    <a href="guides.html">Guides</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</header>
+<main>
+  <h1>Jira and Confluence Cloud attachment size limits</h1>
+  <p class="updated">Updated December 2026</p>
+
+  <div class="note">
+    <p><strong>Short answer:</strong> Jira Cloud allows 1 GB per file by default and up to 2 GB. Confluence Cloud's default is 100 MB per file. In both products the limit is one setting for the whole site: you can't set a different limit for a project or a space, or for a file type.</p>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th></th><th>Jira Cloud</th><th>Confluence Cloud</th></tr></thead>
+    <tbody>
+      <tr><td>Default per file</td><td>1 GB</td><td>100 MB (104,857,600 bytes)</td></tr>
+      <tr><td>Maximum per file</td><td>2 GB</td><td>Set by the admin, in bytes</td></tr>
+      <tr><td>Where to change it</td><td>Settings → System → Advanced → Attachments → Edit Settings</td><td>Settings → General configuration → Attachment settings</td></tr>
+      <tr><td>Per project or space</td><td>Not available</td><td>Not available. The request was closed without being built</td></tr>
+      <tr><td>Per file type</td><td>Not available</td><td>Not available</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Sources: Atlassian's <a href="https://support.atlassian.com/jira-cloud-administration/docs/configure-file-attachments/">Configure file attachments</a> (Jira) and <a href="https://support.atlassian.com/confluence-cloud/docs/configure-attachment-size">Configure attachment size</a> (Confluence), and the closed request <a href="https://jira.atlassian.com/browse/CONFCLOUD-6871">CONFCLOUD-6871</a>.</p>
+
+  <h2>Changing the limit in Jira Cloud</h2>
+  <ol>
+    <li>Go to <strong>Settings → System</strong>.</li>
+    <li>Choose <strong>Advanced → Attachments</strong>, then <strong>Edit Settings</strong>.</li>
+    <li>Set <strong>Attachment Size</strong>. It can be up to 2 GB per file.</li>
+  </ol>
+  <p>The same page lets you turn attachments off completely, and turn ZIP support on or off. ZIP support lets people preview ZIP contents and download all of a work item's attachments at once.</p>
+
+  <h2>Changing the limit in Confluence Cloud</h2>
+  <ol>
+    <li>Go to <strong>Settings → General configuration</strong>.</li>
+    <li>Scroll to <strong>Attachment settings</strong> and set <strong>Attachment maximum size</strong>, in bytes. For example, <code>52428800</code> is 50 MB.</li>
+    <li>Save the configuration.</li>
+  </ol>
+  <div class="note">
+    <p><strong>Uploading through the REST API?</strong> Atlassian has a bug where Confluence REST uploads over 100 MB fail even when the site limit is higher (<a href="https://jira.atlassian.com/browse/CONFCLOUD-85173">CONFCLOUD-85173</a>). It is marked as fixed and waiting for release. Until the fix ships, upload large files through the UI.</p>
+  </div>
+
+  <h2>Storage limits per plan (Jira)</h2>
+  <p>The per-file limit is separate from total storage. Atlassian lists <strong>2 GB per app on Free</strong>, <strong>250 GB per app on Standard</strong> and <strong>unlimited on Premium</strong>. On a Free site, a few large videos can use up the space.</p>
+
+  <h2>Different limits for different projects or spaces</h2>
+  <p>A common need is to keep a site-wide limit but tighten it in one place. Examples: no files over 10 MB on a service desk portal, or only PDFs and images in a policy space. Neither product can do this natively.</p>
+  <p><a href="attachment-policy-jira.html">Attachment Policy for Jira</a> and <a href="attachment-policy.html">Attachment Policy for Confluence</a> add it:</p>
+  <ul>
+    <li>A <strong>maximum size in MB</strong> as part of a site policy, alongside the file type blocklist or allowlist.</li>
+    <li><strong>Project or space rules</strong> that can only make the site policy stricter: a lower size limit or more blocked types. Site admins can also allow full control.</li>
+    <li>A file that breaks the rule is removed, in Confluence to the space trash. The uploader is told why, and the event goes to an audit log with CSV export.</li>
+  </ul>
+  <p>Like every Cloud app, the check runs within seconds after the file is saved. It does not block the upload in advance.</p>
+
+  <h2>FAQ</h2>
+  <h3>What is the largest file I can attach in Jira Cloud?</h3>
+  <p>2 GB per file, if an admin raises the setting from its 1 GB default.</p>
+  <h3>Can I set a lower limit for one Jira project?</h3>
+  <p>Not natively. The Jira setting covers the whole site. An app such as Attachment Policy can apply a lower limit to one project.</p>
+  <h3>Why does my upload fail below the limit?</h3>
+  <p>In Confluence, check whether the upload goes through the REST API: see the bug above. In Jira, check whether the site has hit its storage limit, especially on the Free plan.</p>
+
+  <div class="note">
+    <p>Related guides: <a href="restrict-attachment-types-jira-cloud.html">restrict attachment file types in Jira Cloud</a> · <a href="block-file-types-confluence-cloud.html">block file types in Confluence Cloud</a>.</p>
+  </div>
+</main>
+<footer>
+  <span>© <span id="y">2026</span> Ovalbyte</span>
+  <a href="connect-to-forge-migration.html">Migration</a>
+  <a href="guides.html">Guides</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Service</a>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
